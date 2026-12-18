@@ -96,6 +96,25 @@ dev.bat
 
 ---
 
+## ☁️ Deploying on Render
+
+### Option A: Blueprint Deploy (Recommended — uses `render.yaml` + `Dockerfile`)
+1. Go to [Render Dashboard](https://dashboard.render.com/) and click **New +** → **Blueprint**.
+2. Connect your GitHub repository: `Mehesh555/AutoML-Intelligence-Agent`.
+3. Render automatically detects `render.yaml`, builds the React frontend + Python ML backend via the multi-stage `Dockerfile`, and configures `/api/health` as the health check.
+4. Click **Apply** to deploy.
+
+### Option B: Manual Web Service (Docker or Python)
+- **Docker Runtime**: Select **Docker** as the environment — Render uses `Dockerfile` automatically.
+- **Python Runtime**:
+  - **Build Command**: `chmod +x render-build.sh && ./render-build.sh`
+  - **Start Command**: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+  - **Health Check Path**: `/api/health`
+
+> **Note**: Render's Free tier provides 512 MB RAM; heavy Optuna Thorough Mode runs or large datasets may require a Starter (or higher) instance for optimal memory headroom.
+
+---
+
 ## 📂 Project Structure
 
 ```
