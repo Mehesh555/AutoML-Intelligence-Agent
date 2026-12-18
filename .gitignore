@@ -40,6 +40,7 @@ backend/models_storage/*
 backend/reports/*
 !backend/reports/.gitkeep
 backend/mpl_cache/
+catboost_info/
 
 # OS
 .DS_Store
